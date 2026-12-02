@@ -1,14 +1,94 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Final Project</title>
-    <link rel="stylesheet" href="css/style.css">
-    <script src="js/p5.js"></script>
-    <script src="js/addons/p5.sound.min.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Feeling the Weather</title>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.11.11/p5.min.js"></script>
+
+  <script src="https://unpkg.com/ml5@1.4.0/dist/ml5.min.js"></script>
+
+  <script src="sketch.js" defer></script>
+
+  <style>
+
+    body {
+      margin: 0;
+      padding: 30px;
+      background: #edf2f7;
+      font-family: Arial, sans-serif;
+      color: #35465c;
+    }
+
+    main {
+      width: min(800px, 100%);
+      margin: auto;
+    }
+
+    h1 {
+      font-size: 28px;
+      font-weight: normal;
+    }
+
+    canvas {
+      display: block;
+      max-width: 100%;
+      height: auto !important;
+      border-radius: 6px;
+    }
+
+    #controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      margin-top: 20px;
+      align-items: center;
+    }
+
+    #controls label {
+      display: grid;
+      gap: 6px;
+      font-size: 12px;
+    }
+
+    input[type="range"] {
+      width: 140px;
+      accent-color: #839ac5;
+    }
+
+    button {
+      padding: 8px 16px;
+      background: transparent;
+      border: 1px solid #839ac5;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    #status {
+      font-size: 12px;
+    }
+
+  </style>
+
 </head>
+
 <body>
-    <script src="sketch.js"></script>
+
+  <main>
+
+    <h1>Feeling the Weather</h1>
+
+    <div id="canvas-holder"></div>
+
+    <div id="controls"></div>
+
+    <p id="status">Loading weather...</p>
+
+  </main>
+
 </body>
+
 </html>

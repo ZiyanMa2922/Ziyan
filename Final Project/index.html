@@ -217,19 +217,13 @@ I also want to make the interaction between particles and the human body look mo
 
   <div class="gallery">
 
-    <div class="card">
-
+    <a class="card" href="Final/">
+      <img src="assets/final.jpg" alt="Feeling the Weather cover">
       <div class="card-content">
-
         <h2>Final Project</h2>
-
-        <p>Work in Progress</p>
-
-        <span class="view">Coming Soon</span>
-
+        <span class="view">View Project →</span>
       </div>
-
-    </div>
+    </a>
 
   </div>
 
@@ -238,8 +232,22 @@ I also want to make the interaction between particles and the human body look mo
 
     <h2>Process &amp; Reflection</h2>
 
+    <h3>WEEK12</h3>
+
     <p>
-      <!-- Document my development process here. -->
+      This week, I used the Open-Meteo API to obtain more weather data and made some updates to the visual background. I experimented with combining <code>sin()</code> and <code>cos()</code> functions to generate a dynamic fluid background. I used <code>map()</code> and <code>lerpColor()</code> to make temperature changes affect the background color, while humidity controls the haziness of the image and solar radiation controls its brightness. I also added sliders below the canvas to adjust different weather parameters, allowing users to experience the visual effects under different weather conditions.
+    </p>
+
+    <p>
+      For the interaction, I used the BodySegmentation model to detect the human body outline. Initially, I tried displaying the actual image captured by the webcam, but I found that the visual appearance of the person was not very appealing, and the body segmentation was sometimes inaccurate. Therefore, I tried hiding the actual webcam image and retaining only the body outline data detected by the model. By checking whether the wind particles are approaching the body outline, I change their movement direction so that they flow around the body, creating an invisible human silhouette.
+    </p>
+
+    <p>
+      I found that when the wind speed is low, there are fewer particles, making the interaction between the body and the wind particles less noticeable. I will continue to adjust the particle behavior and the overall visual effects. The current interface also consists of simple parameter adjustment sliders, which are not visually appealing enough, so I will further improve the interface design and interaction. In addition, I would like to create visual feedback in response to certain body movements, such as the instinctive behavior of hugging oneself when feeling cold.
+    </p>
+
+    <p>
+      Through this interactive approach, I hope that users will no longer passively receive weather information but instead participate in the weather visualization process through their own body movements, perceive the weather visually, and further experience the interactive relationship between humans and the weather environment.
     </p>
 
   </section>
