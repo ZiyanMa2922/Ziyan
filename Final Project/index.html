@@ -225,6 +225,14 @@ I also want to make the interaction between particles and the human body look mo
       </div>
     </a>
 
+    <a class="card" href="Final%20Project%202.0/">
+      <img src="Final%20Project%202.0/assets/final2.0.png" alt="Feeling the Weather cover">
+      <div class="card-content">
+        <h2>Final Project 2.0</h2>
+        <span class="view">View Project →</span>
+      </div>
+    </a>
+
   </div>
 
   <!-- Process and Reflection -->
@@ -235,7 +243,7 @@ I also want to make the interaction between particles and the human body look mo
     <h3>WEEK12</h3>
 
     <p>
-      This week, I used the Open-Meteo API to obtain more weather data and made some updates to the visual background. I experimented with combining <code>sin()</code> and <code>cos()</code> functions to generate a dynamic fluid background. I used <code>map()</code> and <code>lerpColor()</code> to make temperature changes affect the background color, while humidity controls the haziness of the image and solar radiation controls its brightness. I also added sliders below the canvas to adjust different weather parameters, allowing users to experience the visual effects under different weather conditions.
+      This week, I used the Open-Meteo API to obtain more weather data and made some updates to the visual background. I experimented with combining sin() and cos() functions to generate a dynamic fluid background. I used map()and lerpColor() to make temperature changes affect the background color, while humidity controls the haziness of the image and solar radiation controls its brightness. I also added sliders below the canvas to adjust different weather parameters, allowing users to experience the visual effects under different weather conditions.
     </p>
 
     <p>
@@ -249,7 +257,22 @@ I also want to make the interaction between particles and the human body look mo
     <p>
       Through this interactive approach, I hope that users will no longer passively receive weather information but instead participate in the weather visualization process through their own body movements, perceive the weather visually, and further experience the interactive relationship between humans and the weather environment.
     </p>
+  <h3>WEEK13</h3>
 
+  <p>
+
+This week, I continued to refine the wind particle effects, weather data collection, and interactive features.
+
+I used the browser's built-in Geolocation API to obtain the latitude and longitude of the user's current location, and the Open-Meteo API to retrieve local weather data. Previously, the project could only retrieve weather data for Brooklyn. Now, users can click 'My Location' to access their local weather information or manually adjust the sliders to simulate different weather conditions.
+
+For the visual effects, I adjusted the movement and trail length of the wind particles. I added subtle 'sin()' and 'cos()' waves to the main wind direction and used smooth turning and randomized speeds to make the particle movement more natural.
+
+For human interaction, I tried to create different airflow effects based on temperature. However, I found that the visual differences created using 'noise()' were not very noticeable. I switched back to using BodySegmentation and Distance Field, allowing particles to change direction as they approach the body and flow naturally around its outline.
+
+I added a new feature called 'What should I wear?' I referenced Open-Meteo's apparent temperature formula to estimate how the temperature feels based on air temperature, humidity, wind speed, and solar radiation, and set 20-25°C as the comfortable temperature range for this project. I assigned simulated warmth values to five types of clothing and calculated which items to add based on the difference between the apparent temperature and the comfortable temperature.
+
+When users click the button, the recommended clothing items appear one by one on the left side of the screen. As more clothing is added, the color inside the body gradually shifts toward the color representing a comfortable temperature, while the surrounding environment remains unchanged. Users can also remove clothing items and observe how the color changes.
+  </p>
   </section>
 
   <a class="back" href="../">← Back to Home</a>
