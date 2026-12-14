@@ -1,0 +1,259 @@
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+}
+
+body {
+  background: #a0afbf;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  font-family: Arial, sans-serif;
+  color: white;
+}
+
+/* MAIN WEATHER CANVAS */
+
+#weather-app {
+  position: relative;
+  width: min(100vw, 133.333vh);
+  height: min(100vh, 75vw);
+  overflow: hidden;
+  container-type: inline-size;
+  background: #8396ae;
+}
+
+#canvas-holder {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+
+#canvas-holder canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* WEATHER TITLE */
+
+.weather-title {
+  position: absolute;
+  top: 3%;
+  left: 4%;
+  margin: 0;
+
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 5.4cqw;
+  font-variant: small-caps;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  line-height: 1.1;
+
+  color: white;
+  text-shadow: 0.1cqw 0.25cqw 0.35cqw rgba(30, 45, 65, 0.65);
+
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* TOP RIGHT PANEL */
+
+.weather-panel {
+  position: absolute;
+  top: 4%;
+  right: 3%;
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 1cqw;
+
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* BUTTONS */
+
+#actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 1cqw;
+}
+
+#actions button {
+  pointer-events: auto;
+
+  background: rgba(245, 248, 252, 0.93);
+  color: #151b23;
+
+  border: 1px solid rgba(120, 140, 170, 0.8);
+  border-radius: 0.5cqw;
+
+  box-shadow: 0.4cqw 0 0 rgba(255, 255, 255, 0.5);
+
+  font-family: Arial, sans-serif;
+  font-size: 1.65cqw;
+  font-weight: 500;
+
+  padding: 1cqw 2cqw;
+  cursor: pointer;
+
+  transition: background 0.2s;
+}
+
+#actions button:hover {
+  background: white;
+}
+
+#actions button:active {
+  background: #dbe3ed;
+}
+
+/* WEATHER INFORMATION */
+
+#weather-info {
+  min-width: 15.5cqw;
+  padding: 1.5cqw 1.4cqw;
+
+  background: linear-gradient(
+    130deg,
+    rgba(55, 79, 117, 0.45),
+    rgba(210, 225, 240, 0.18)
+  );
+
+  text-align: right;
+  font-family: Arial, sans-serif;
+  font-size: 1.25cqw;
+  line-height: 1.55;
+
+  color: white;
+}
+
+/* WEATHER STATUS */
+
+#status {
+  max-width: 23cqw;
+  font-size: 0.95cqw;
+  text-align: right;
+  color: rgba(255, 255, 255, 0.8);
+  text-shadow: 0 1px 3px #34465c;
+}
+
+/* BOTTOM SLIDERS */
+
+#controls {
+  position: absolute;
+
+  bottom: 2.5%;
+  left: 1.2%;
+  right: 8%;
+
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1cqw;
+
+  z-index: 10;
+}
+
+#controls label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5cqw;
+
+  min-width: 0;
+
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.7cqw;
+  font-weight: 500;
+  font-variant: small-caps;
+
+  white-space: nowrap;
+  color: white;
+
+  text-shadow: 0 1px 3px rgba(50, 70, 100, 0.4);
+}
+
+/* SLIDER TRACK */
+
+input[type="range"] {
+  appearance: none;
+  -webkit-appearance: none;
+
+  width: 100%;
+  height: 1.25cqw;
+  margin: 0;
+
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 999px;
+
+  background: linear-gradient(
+    90deg,
+    rgba(91, 103, 153, 0.65),
+    rgba(196, 211, 223, 0.35)
+  );
+
+  box-shadow:
+    0 0.2cqw 0.35cqw rgba(53, 71, 97, 0.25),
+    inset 0 1px 2px rgba(255, 255, 255, 0.25);
+
+  cursor: pointer;
+}
+
+/* TRIANGLE SLIDER THUMB */
+
+input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+
+  width: 1.8cqw;
+  height: 1.7cqw;
+
+  background: white;
+
+  clip-path: polygon(
+    50% 0,
+    0 100%,
+    100% 100%
+  );
+
+  cursor: pointer;
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 1.8cqw;
+  height: 1.7cqw;
+
+  border: 0;
+  border-radius: 0;
+
+  background: white;
+
+  clip-path: polygon(
+    50% 0,
+    0 100%,
+    100% 100%
+  );
+
+  cursor: pointer;
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 3px;
+}
+#status {
+  display: none;
+}

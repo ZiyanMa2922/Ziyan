@@ -233,6 +233,14 @@ I also want to make the interaction between particles and the human body look mo
       </div>
     </a>
 
+    <a class="card" href="Final%20Project%203.0/">
+      <img src="Final%20Project%203.0/assets/final3.0.png" alt="Feeling the Weather cover">
+      <div class="card-content">
+        <h2>Final Project 3.0</h2>
+        <span class="view">View Project →</span>
+      </div>
+    </a>
+
   </div>
 
   <!-- Process and Reflection -->
@@ -273,7 +281,16 @@ I added a new feature called 'What should I wear?' I referenced Open-Meteo's app
 
 When users click the button, the recommended clothing items appear one by one on the left side of the screen. As more clothing is added, the color inside the body gradually shifts toward the color representing a comfortable temperature, while the surrounding environment remains unchanged. Users can also remove clothing items and observe how the color changes.
   </p>
-  </section>
+
+  <h3>WEEK14</h3>
+ <p>
+  This week, I mainly used CSS to further improve the overall layout and visual appearance of the webpage, including typography, colors, buttons, and slider styles. I used Flexbox and CSS Grid to arrange the buttons and sliders, and adjusted the dimensions of the canvas and interface elements so that the webpage could automatically scale according to the browser window size. I named this project **WeatherSense**, hoping that users could not only view weather data but also experience different weather conditions through visual and bodily interactions.
+
+For the clothing recommendation feature, I defined 20–25°C as a simulated thermal comfort range and assigned different warmth values to each type of clothing: 0°C for a T-shirt, +4°C for a base layer, +8°C for a sweater, +12°C for a jacket, and +22°C for a down jacket.
+
+These values are simulation parameters that I set based on the relative warmth of different types of clothing. I estimated the perceived temperature using air temperature, wind speed, humidity, and solar radiation. By calculating the difference between the perceived temperature and the lower limit of the comfort range (20°C), the program gradually adds clothing according to the amount of warmth needed. Through this visual feedback, I hope users can more intuitively understand the relationship between weather conditions, clothing, and human thermal comfort.
+</p> 
+</section>
 
   <a class="back" href="../">← Back to Home</a>
 
